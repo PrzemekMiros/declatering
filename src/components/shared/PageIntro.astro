@@ -1,0 +1,9 @@
+---
+interface Props { title: string; heading: string; description: string; }
+const { title, heading, description } = Astro.props;
+---
+<section class="mx-auto w-[90%] max-w-[90rem] pt-14 pb-12 text-center md:w-[88%] md:pt-18 md:pb-16 xl:pt-26" aria-labelledby="page-title">
+  <p class="mx-auto mb-7 max-w-2xl text-xs font-bold leading-relaxed text-olive md:mb-9 md:text-sm xl:text-base" data-page-enter>{heading}</p>
+  <h1 class="mx-auto max-w-5xl text-[clamp(2.2rem,4.5vw,4.5rem)] font-bold leading-[1.05] tracking-[-0.045em] text-balance" id="page-title" data-page-enter>{title.toLocaleUpperCase('pl')}</h1>
+  <p class="mx-auto mt-7 max-w-[42rem] text-base leading-relaxed text-ink/90 md:mt-8 md:text-lg xl:text-xl" data-page-enter>{description}</p>
+</section>

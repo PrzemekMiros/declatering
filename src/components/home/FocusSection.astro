@@ -1,0 +1,9 @@
+---
+import VideoFrame from '../shared/VideoFrame.astro';
+import ArrowLink from '../shared/ArrowLink.astro';
+import { instagramUrl } from '../../data/site';
+---
+<section class="py-16 md:py-20 xl:py-24 mx-auto w-[84%] max-w-[77.5rem] md:w-4/5 xl:w-[76%] relative grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-[9%] xl:gap-[11.5%] md:before:absolute md:before:left-1/2 md:before:top-1/2 md:before:h-40 md:before:w-px md:before:-translate-x-1/2 md:before:-translate-y-1/2 md:before:bg-line md:before:content-[''] md:after:absolute md:after:left-1/2 md:after:top-1/2 md:after:-translate-x-1/2 md:after:-translate-y-1/2 md:after:bg-paper md:after:py-2 md:after:text-[15px] md:after:leading-none md:after:text-olive md:after:content-['⊙'] items-center" aria-labelledby="focus-title">
+  <VideoFrame src="/video/estetyczna-kuchnia.mp4" poster="/video/posters/etykiety.webp" label="Pojemniki i etykiety w organizacji kuchni" />
+  <div class="min-w-0 text-[15px] leading-relaxed xl:text-base"><p class="mb-5 text-[10px] font-bold leading-relaxed tracking-[0.09em] text-olive md:text-[11px]">ODZYSKAJ MIEJSCE NA TO, CO WAŻNE</p><h2 class="mb-6 text-[clamp(2rem,3.15vw,2.875rem)] font-bold leading-[1.06] tracking-[-0.045em] text-balance" id="focus-title">MNIEJ SZUKANIA.<br />WIĘCEJ BYCIA.</h2><p class="mb-5 leading-relaxed">Klucze mają swoje miejsce. Ulubiony kubek czeka pod ręką. Rzeczy wracają tam, skąd je bierzesz. Właśnie w takich małych momentach czuć różnicę.</p><p class="mb-5 leading-relaxed">Nie chodzi o to, żeby mieć jak najmniej. Chodzi o to, żeby mieć to, co Ci służy — i wiedzieć, gdzie to jest.</p><ArrowLink href={instagramUrl} label="WIĘCEJ INSPIRACJI NA INSTAGRAMIE" external /></div>
+</section>

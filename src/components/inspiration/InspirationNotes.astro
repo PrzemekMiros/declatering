@@ -1,0 +1,14 @@
+---
+import ArrowLink from '../shared/ArrowLink.astro';
+import { instagramUrl } from '../../data/site';
+const ideas = [
+  { title: 'Jedna szuflada na początek', text: 'Wyjmij zawartość, sprawdź, czego używasz, i zostaw pod ręką to, po co sięgasz najczęściej.' },
+  { title: 'Miejsce tam, gdzie używasz', text: 'Przechowuj rzeczy blisko czynności, którym służą. Kubki przy kawie, klucze przy wyjściu, torby przy zakupach.' },
+  { title: 'Najpierw rzeczy, potem pudełka', text: 'Zanim kupisz organizery, sprawdź, co zostaje. Wykorzystaj pojemniki, które już masz, i zobacz, czy układ działa.' },
+];
+---
+<section class="mx-auto w-[90%] max-w-[90rem] pb-20 md:w-[88%] md:pb-28" aria-labelledby="ideas-title">
+  <h2 class="mb-10 text-3xl font-semibold leading-tight tracking-tight md:text-5xl" id="ideas-title">SPRÓBUJ PO SWOJEMU.</h2>
+  <div class="mb-12 grid gap-8 md:grid-cols-3">{ideas.map((idea, index) => <article class="border-t border-line pt-6"><span class="text-xs font-semibold text-olive">0{index + 1}</span><h3 class="mt-5 mb-4 text-xl font-semibold">{idea.title}</h3><p class="text-sm leading-relaxed text-muted">{idea.text}</p></article>)}</div>
+  <ArrowLink href={instagramUrl} label="WIĘCEJ NA INSTAGRAMIE" external />
+</section>

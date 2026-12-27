@@ -1,0 +1,9 @@
+---
+interface Props { src: string; alt: string; class?: string; }
+const { src, alt, class: className } = Astro.props;
+---
+<figure class:list={['m-0 bg-photo-border', className]}>
+  <div class="aspect-[0.82] overflow-hidden" data-parallax-frame>
+    <img class="h-full w-full object-cover" data-parallax-image src={src} alt={alt} loading="lazy" width="900" height="1100" />
+  </div>
+</figure>

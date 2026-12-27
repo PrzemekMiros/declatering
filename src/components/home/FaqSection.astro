@@ -1,0 +1,53 @@
+---
+import ArrowLink from '../shared/ArrowLink.astro';
+
+const questions = [
+  {
+    question: 'Czy przed spotkaniem muszę posprzątać?',
+    answer: 'Nie musisz wcześniej sprzątać ani układać rzeczy na pokaz. To, jak przestrzeń wygląda na co dzień, pomaga zrozumieć, co działa, a co sprawia Ci trudność.',
+  },
+  {
+    question: 'Czy będę musieć pozbywać się swoich rzeczy?',
+    answer: 'To Ty decydujesz, co zostaje. Decluttering nie polega na wyrzucaniu jak największej liczby rzeczy, tylko na zrobieniu miejsca na to, co Ci służy. Bez oceniania i bez presji.',
+  },
+  {
+    question: 'Czy możemy zacząć od jednej szafy lub kuchni?',
+    answer: 'Tak. Nie trzeba od razu zajmować się całym domem. Możemy zacząć od przestrzeni, która najbardziej utrudnia Ci codzienność, i dopasować zakres działania do Twoich potrzeb.',
+  },
+  {
+    question: 'Czy potrzebuję nowych pojemników i organizerów?',
+    answer: 'Nie kupuj ich na zapas. Najpierw przyglądamy się rzeczom i temu, jak ich używasz. Zaczynamy od rozwiązań, które już masz, a dopiero później oceniamy, czy czegoś brakuje.',
+  },
+  {
+    question: 'Czym różni się decluttering od organizacji przestrzeni?',
+    answer: 'Decluttering pomaga zdecydować, czego potrzebujesz i z czym chcesz się rozstać. Organizacja przestrzeni to nadanie pozostałym rzeczom wygodnych miejsc i stworzenie systemu dopasowanego do Twojej codzienności. Oba działania mogą się uzupełniać.',
+  },
+  {
+    question: 'Nie wiem, od czego zacząć. Jak się zgłosić?',
+    answer: 'Wypełnij formularz kontaktowy i opowiedz, co chcesz zmienić. Przy wyborze usługi możesz zaznaczyć, że potrzebujesz pomocy w podjęciu decyzji. Nie musisz mieć gotowego planu.',
+  },
+];
+---
+
+<section class="mx-auto w-[84%] max-w-[77.5rem] py-16 md:w-4/5 md:py-20 xl:w-[76%] xl:py-24" id="faq" aria-labelledby="faq-title">
+  <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+    <div>
+      <p class="mb-5 text-[10px] font-bold tracking-[0.09em] text-olive md:text-[11px]">W TWOIM TEMPIE. BEZ NIEDOMÓWIEŃ.</p>
+      <h2 class="mb-6 text-[clamp(2rem,3.15vw,2.875rem)] font-bold leading-[1.06] tracking-[-0.045em]" id="faq-title">MASZ PYTANIA?<br />TO NATURALNE.</h2>
+      <p class="mb-8 max-w-sm text-[15px] leading-relaxed text-muted">Tu znajdziesz odpowiedzi na pytania o wspólne porządkowanie przestrzeni. A jeśli chcesz porozmawiać o swojej sytuacji — napisz.</p>
+      <ArrowLink href="/kontakt/" label="ZADAJ SWOJE PYTANIE" />
+    </div>
+    <div class="border-t border-line">
+      {questions.map(({ question, answer }, index) => (
+        <details class="group border-b border-line" name="home-faq">
+          <summary class="flex min-h-20 cursor-pointer list-none items-center gap-4 py-5 text-left transition-colors hover:text-olive [&::-webkit-details-marker]:hidden">
+            <span class="shrink-0 text-[11px] font-medium text-olive" aria-hidden="true">0{index + 1}</span>
+            <h3 class="flex-1 text-[15px] font-semibold leading-relaxed md:text-base">{question}</h3>
+            <svg class="size-5 shrink-0 text-olive" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h14" stroke="currentColor" stroke-width="1.3" /><path class="origin-center transition-transform duration-200 group-open:rotate-90 motion-reduce:transition-none" d="M10 3v14" stroke="currentColor" stroke-width="1.3" /></svg>
+          </summary>
+          <p class="pr-4 pb-6 pl-8 text-sm leading-relaxed text-muted md:pr-9">{answer}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

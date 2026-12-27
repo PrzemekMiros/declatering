@@ -1,0 +1,23 @@
+﻿@import "tailwindcss";
+@import "@fontsource-variable/manrope";
+@import "@fontsource/allura/400.css";
+
+@theme {
+  --font-sans: 'Manrope Variable', Arial, Helvetica, sans-serif;
+  --font-serif: Georgia, 'Times New Roman', serif;
+  --font-handwriting: 'Allura', cursive;
+  --color-paper: #f7f5f2;
+  --color-ink: #20211e;
+  --color-olive: #65704f;
+  --color-taupe: #5c594c;
+  --color-line: #b6b3ac;
+  --color-muted: #66675e;
+  --color-photo-border: #e2e0dc;
+  --color-surface: #eae7e2;
+  --color-clay: #92715a;
+  --color-focus: #987a47;
+  --color-gallery-paper: #fbf7eb;
+  --color-gallery-ink: #202131;
+  --color-gallery-green: #12472e;
+  --color-gallery-frame: #f0efea;
+}

@@ -1,0 +1,198 @@
+---
+import { galleryPhotos } from '../../data/gallery';
+---
+
+<section class="gallery min-h-svh overflow-clip bg-gallery-paper pt-16 pb-12 text-gallery-ink sm:pt-25 sm:pb-22" aria-labelledby="gallery-heading" data-gallery>
+  <header class="gallery-heading px-5 text-center [&_p]:mb-3 [&_p]:text-base [&_p]:leading-normal [&_p]:text-gallery-green sm:[&_p]:mb-2 sm:[&_p]:text-xl [&_h1]:m-0 [&_h1]:font-serif [&_h1]:text-[52px] [&_h1]:font-normal [&_h1]:leading-[1.1] [&_h1]:tracking-[-2px] sm:[&_h1]:text-[clamp(52px,5.2vw,100px)] sm:[&_h1]:tracking-[-4px]">
+    <p>The Gallery</p>
+    <h1 id="gallery-heading">Inside and around</h1>
+  </header>
+  <div class="gallery-stage relative mt-6 sm:-mt-4">
+    <svg class="clothesline pointer-events-none absolute top-0 left-0 h-[52.5px] w-full sm:h-35 [&_path]:fill-none [&_path]:stroke-[#deddd3] [&_path]:stroke-[1.8] [&_path]:[vector-effect:non-scaling-stroke]" viewBox="0 0 1000 140" preserveAspectRatio="none" aria-hidden="true"><path d="M 0 0 Q 500 240 1000 0" /></svg>
+    <div class="gallery-track relative flex snap-x snap-mandatory items-start gap-7.5 overflow-x-auto overscroll-x-contain pt-[65px] pb-8 [--card-width:210px] px-[max(0px,calc((100%_-_var(--card-width))/2))] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden data-[looping]:snap-none sm:gap-[clamp(32px,2.5vw,48px)] sm:pt-35 sm:pb-6 sm:[--card-width:clamp(190px,12.65vw,240px)]" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Photo gallery. Use the left and right arrow keys to browse.">
+      {galleryPhotos.map((photo, index) => (
+        <div class="photo-slot w-(--card-width) shrink-0 basis-(--card-width) snap-center translate-y-[var(--lift,0px)]" role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${galleryPhotos.length}`}>
+          <button class="photo relative block w-full origin-top scale-[var(--scale,1)] border-0 bg-gallery-frame p-[11px] pb-2.5 text-inherit hover:bg-[#fffdf6] [&_img]:block [&_img]:aspect-square [&_img]:h-auto [&_img]:w-full [&_img]:object-cover [&_img]:select-none" data-photo={index} aria-label={`Enlarge photo: ${photo.caption}`}>
+            <span class="clothespin absolute -top-7 left-[calc(50%_-_6px)] z-10 h-[33px] w-3 rounded-[3px] bg-linear-to-r from-[#c59c68] via-[#e6c694] to-[#b98f5c] shadow-[inset_0_1px_2px_#f4dbb8] after:absolute after:top-[9px] after:left-[5px] after:h-3.5 after:w-0.5 after:rounded-sm after:bg-[#a38359] after:content-['']" aria-hidden="true"></span>
+            <img src={photo.src} alt={photo.alt} width="480" height="480" loading={index === 3 ? 'eager' : 'lazy'} draggable="false" />
+            <span class="photo-caption block pt-[11px] font-serif text-xl leading-tight tracking-[-0.8px] whitespace-nowrap sm:text-[clamp(17px,1.17vw,23px)]">{photo.caption}</span>
+          </button>
+        </div>
+      ))}
+    </div>
+  </div>
+  <div class="gallery-actions mt-3 flex items-center justify-center gap-3.5 sm:gap-5">
+    <button class="arrow grid size-11 place-items-center rounded-full border border-[#dcded0] bg-transparent text-gallery-green transition-colors hover:bg-[#e9ecdf] disabled:cursor-default disabled:opacity-30 [&_svg]:w-5 [&_svg]:fill-none [&_svg]:stroke-current [&_svg]:stroke-[1.5]" data-previous aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6M8 12h13" /></svg></button>
+    <button class="view-all rounded-full border-0 bg-gallery-green px-7 py-4 text-[17px] leading-tight text-white transition-colors hover:bg-[#24603f] sm:px-9 sm:text-xl" data-open-gallery>View all photos</button>
+    <button class="arrow grid size-11 place-items-center rounded-full border border-[#dcded0] bg-transparent text-gallery-green transition-colors hover:bg-[#e9ecdf] disabled:cursor-default disabled:opacity-30 [&_svg]:w-5 [&_svg]:fill-none [&_svg]:stroke-current [&_svg]:stroke-[1.5]" data-next aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6M16 12H3" /></svg></button>
+  </div>
+  <button class="motion-toggle mx-auto mt-4 block border-0 bg-transparent px-3 py-2 text-[13px] text-gallery-green underline underline-offset-4" data-motion-toggle aria-pressed="false">Pause slideshow</button>
+  <p class="sr-only" aria-live="polite" data-gallery-status></p>
+  <dialog class="photo-dialog m-auto max-h-[90svh] w-[min(1100px,calc(100%_-_32px))] overscroll-contain rounded-lg border-0 bg-gallery-paper p-6 text-gallery-ink backdrop:bg-[#141e17]/75 backdrop:backdrop-blur-sm" aria-labelledby="dialog-title">
+    <div class="dialog-header sticky -top-6 z-10 flex items-center justify-between bg-gallery-paper py-3 [&_h2]:m-0 [&_h2]:font-serif [&_h2]:text-[32px] [&_h2]:font-normal">
+      <h2 id="dialog-title">The Gallery</h2>
+      <button class="close-dialog size-11 rounded-full border border-[#dcded0] bg-transparent" aria-label="Close gallery" autofocus>✕</button>
+    </div>
+    <div class="photo-grid grid grid-cols-1 gap-6 sm:grid-cols-2 [&_figure]:m-0 [&_figure]:bg-gallery-frame [&_figure]:p-3 [&_img]:block [&_img]:aspect-square [&_img]:h-auto [&_img]:w-full [&_img]:object-cover [&_figcaption]:pt-3.5 [&_figcaption]:pb-1 [&_figcaption]:text-center [&_figcaption]:font-serif [&_figcaption]:text-[22px]">
+      {galleryPhotos.map((photo, index) => (
+        <figure id={`gallery-photo-${index}`}>
+          <img src={photo.src} alt={photo.alt} width="800" height="800" loading="lazy" />
+          <figcaption>{photo.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </dialog>
+</section>
+
+<script>
+  const gallery = document.querySelector<HTMLElement>('[data-gallery]');
+  if (gallery) {
+    const track = gallery.querySelector<HTMLElement>('.gallery-track')!;
+    const originals = [...gallery.querySelectorAll<HTMLElement>('.photo-slot')];
+    const count = originals.length;
+    // One full copy on either side keeps the wrap outside the visible viewport.
+    function copySlides() {
+      return originals.map((slot) => {
+        const copy = slot.cloneNode(true) as HTMLElement;
+        copy.setAttribute('aria-hidden', 'true');
+        copy.querySelector('button')!.tabIndex = -1;
+        return copy;
+      });
+    }
+    track.prepend(...copySlides());
+    track.append(...copySlides());
+    track.dataset.looping = 'true';
+    const slots = [...track.querySelectorAll<HTMLElement>('.photo-slot')];
+    const motionToggle = gallery.querySelector<HTMLButtonElement>('[data-motion-toggle]')!;
+    const previous = gallery.querySelector<HTMLButtonElement>('[data-previous]')!;
+    const next = gallery.querySelector<HTMLButtonElement>('[data-next]')!;
+    const status = gallery.querySelector<HTMLElement>('[data-gallery-status]')!;
+    const dialog = gallery.querySelector<HTMLDialogElement>('dialog')!;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let active = count + 3;
+    let frame = 0;
+    let hadOverflowLock = false;
+    let position = 0;
+    let previousTime = 0;
+    let pauseUntil = 0;
+    let pointerDown = false;
+    let hovering = false;
+    let visible = true;
+    let userPaused = reducedMotion.matches;
+
+    function updateMotionButton() {
+      motionToggle.setAttribute('aria-pressed', String(userPaused));
+      motionToggle.textContent = userPaused ? 'Play slideshow' : 'Pause slideshow';
+    }
+    motionToggle.addEventListener('click', () => {
+      userPaused = !userPaused;
+      updateMotionButton();
+    });
+    reducedMotion.addEventListener('change', () => {
+      userPaused = reducedMotion.matches;
+      updateMotionButton();
+    });
+    updateMotionButton();
+    track.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') hovering = true; });
+    track.addEventListener('pointerleave', () => { hovering = false; });
+    track.addEventListener('pointerdown', () => { pointerDown = true; });
+    const releasePointer = () => { pointerDown = false; pauseUntil = performance.now() + 1800; };
+    window.addEventListener('pointerup', releasePointer);
+    window.addEventListener('pointercancel', releasePointer);
+    track.addEventListener('wheel', () => { pauseUntil = performance.now() + 1800; }, { passive: true });
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).observe(gallery);
+
+    function normalizeLoop() {
+      const cycle = slots[count].offsetLeft - slots[0].offsetLeft;
+      const start = slots[count].offsetLeft + slots[count].offsetWidth / 2 - track.clientWidth / 2;
+      if (!cycle) return;
+      if (track.scrollLeft < start || track.scrollLeft >= start + cycle) {
+        const normalized = start + ((track.scrollLeft - start) % cycle + cycle) % cycle;
+        position += normalized - track.scrollLeft;
+        track.scrollLeft = normalized;
+      }
+    }
+
+    function animate(time: number) {
+      const elapsed = previousTime ? Math.min(time - previousTime, 50) : 0;
+      previousTime = time;
+      const paused = userPaused || hovering || pointerDown || dialog.open || document.hidden || !visible || track.matches(':focus-within') || time < pauseUntil;
+      if (paused) {
+        position = track.scrollLeft;
+      } else {
+        position += elapsed * 0.028;
+        track.scrollLeft = position;
+        normalizeLoop();
+        paint();
+      }
+      requestAnimationFrame(animate);
+    }
+
+    function paint() {
+      const center = track.scrollLeft + track.clientWidth / 2;
+      const curveDepth = track.clientWidth < 640 ? 45 : 120;
+      let nearest = Infinity;
+      slots.forEach((slot, index) => {
+        const distance = slot.offsetLeft + slot.offsetWidth / 2 - center;
+        const ratio = Math.min(1.2, Math.abs(distance) / (track.clientWidth / 2));
+        slot.style.setProperty('--lift', `${-curveDepth * ratio * ratio}px`);
+        slot.style.setProperty('--scale', `${1 + 0.1 * Math.max(0, 1 - Math.abs(distance) / slot.offsetWidth)}`);
+        if (Math.abs(distance) < nearest) { nearest = Math.abs(distance); active = index; }
+      });
+      frame = 0;
+    }
+    function goTo(index: number, instant = false) {
+      pauseUntil = performance.now() + 1200;
+      // Rebase before manual navigation so arrows can also loop indefinitely.
+      const cycle = slots[count].offsetLeft - slots[0].offsetLeft;
+      if (index >= count * 2) {
+        track.scrollLeft -= cycle;
+        index -= count;
+      } else if (index < count) {
+        track.scrollLeft += cycle;
+        index += count;
+      }
+      const slot = slots[Math.max(0, Math.min(slots.length - 1, index))];
+      track.scrollTo({ left: slot.offsetLeft + slot.offsetWidth / 2 - track.clientWidth / 2, behavior: instant || reducedMotion.matches ? 'instant' : 'smooth' });
+      if (instant) { position = track.scrollLeft; paint(); }
+    }
+    track.addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(paint); }, { passive: true });
+    track.addEventListener('scrollend', () => {
+      if (performance.now() < pauseUntil || track.matches(':focus-within')) {
+        status.textContent = `Photo ${active % count + 1} of ${count}: ${slots[active].querySelector('.photo-caption')!.textContent}`;
+      }
+    });
+    previous.addEventListener('click', () => goTo(active - 1));
+    next.addEventListener('click', () => goTo(active + 1));
+    track.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault(); goTo(active + (event.key === 'ArrowRight' ? 1 : -1));
+      }
+      if (event.key === 'Home' || event.key === 'End') {
+        event.preventDefault(); goTo(event.key === 'Home' ? count : count * 2 - 1);
+      }
+    });
+    track.addEventListener('focusin', (event) => {
+      const button = (event.target as HTMLElement).closest<HTMLElement>('[data-photo]');
+      if (button && button.matches(':focus-visible')) goTo(slots.indexOf(button.closest<HTMLElement>('.photo-slot')!));
+    });
+    function openGallery(index = 0) {
+      hadOverflowLock = document.body.classList.contains('overflow-hidden');
+      dialog.showModal();
+      document.body.classList.add('overflow-hidden');
+      requestAnimationFrame(() => dialog.querySelector(`#gallery-photo-${index}`)?.scrollIntoView({ block: 'center' }));
+    }
+    gallery.querySelector('[data-open-gallery]')!.addEventListener('click', () => openGallery());
+    gallery.querySelectorAll<HTMLElement>('[data-photo]').forEach((photo) => photo.addEventListener('click', () => openGallery(Number(photo.dataset.photo))));
+    gallery.querySelector('.close-dialog')!.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (event) => {
+      if (event.target !== dialog) return;
+      const rect = dialog.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+    });
+    dialog.addEventListener('close', () => { document.body.classList.toggle('overflow-hidden', hadOverflowLock); });
+    new ResizeObserver(() => goTo(active, true)).observe(track);
+    goTo(active, true);
+    requestAnimationFrame(animate);
+  }
+</script>

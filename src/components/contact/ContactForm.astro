@@ -1,0 +1,106 @@
+---
+import { instagramUrl } from '../../data/site';
+const services = [
+  'Decluttering (wsparcie przy pozbywaniu się nadmiaru rzeczy)',
+  'Organizacja przestrzeni',
+  'Decluttering i pakowanie przed przeprowadzką',
+  'Rozpakowanie i organizacja po przeprowadzce',
+  'Nie mam pewności — potrzebuję Twojej pomocy w wyborze',
+];
+const rooms = ['Kuchnia', 'Spiżarnia', 'Garderoba / Szafy', 'Salon', 'Łazienka', 'Pralnia / Pomieszczenie gospodarcze', 'Pokój dziecka', 'Gabinet / Domowe biuro', 'Strych', 'Całe mieszkanie / Cały dom'];
+const sources = ['Instagram', 'Facebook', 'Polecenie', 'Inne'];
+const inputClass = 'mt-2 block min-h-12 w-full rounded-lg border border-ink/15 bg-paper px-4 py-3 text-base font-normal text-ink transition-colors placeholder:text-muted/60 hover:border-olive/60 focus:border-olive focus:outline-1 focus:outline-offset-0 focus:outline-olive';
+const optionClass = 'flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border border-ink/12 bg-paper px-4 py-3 text-sm leading-snug transition-colors hover:border-olive/60 hover:bg-white/60 has-checked:border-olive has-checked:bg-olive/10 has-checked:text-olive has-checked:font-semibold has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-olive';
+const stepLabels = ['Twoje dane', 'Usługa', 'Przestrzeń', 'Oczekiwania', 'Referencje'];
+const legendClass = 'mb-5 text-xl font-semibold leading-tight tracking-tight sm:text-2xl';
+---
+<section class="mx-auto w-[90%] max-w-[90rem] scroll-mt-8 border-t border-line pt-14 pb-20 md:w-[88%] md:pt-20 md:pb-28" id="formularz" aria-labelledby="form-title">
+  <div class="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-[8%]">
+    <div>
+      <p class="mb-6 text-[11px] font-bold tracking-[0.14em] text-olive">TWOJA PRZESTRZEŃ. TWOJE POTRZEBY.</p>
+      <h2 class="max-w-lg text-[clamp(2rem,3.7vw,3.5rem)] font-semibold leading-[1.06] tracking-[-0.045em] text-balance" id="form-title">Uporządkuj swoją przestrzeń i odzyskaj komfort na co dzień!</h2>
+      <div class="mt-8 max-w-lg space-y-5 text-[15px] leading-relaxed text-muted">
+        <p>Cześć, jestem Kasia Zaremba i zajmuję się declutteringiem i organizacją przestrzeni. Cieszę się, że jesteś tutaj! 🌿</p>
+        <p>Ten formularz pomoże mi lepiej poznać Ciebie, Twoją przestrzeń i potrzeby związane z odgracaniem oraz organizacją.</p>
+        <p>Odpowiedz na kilka pytań. Nie ma tutaj złych odpowiedzi, bo zależy mi przede wszystkim na tym, co jest dla Ciebie ważne i z czym obecnie się mierzysz.</p>
+      </div>
+      <p class="mt-8 font-handwriting text-4xl text-clay md:text-5xl">Zacznijmy po Twojemu.</p>
+    </div>
+    <div class="h-[48rem] min-w-0 overflow-hidden rounded-2xl border border-ink/8 bg-surface p-5 sm:h-[46rem] sm:p-8 xl:p-10" data-form-shell>
+    <form class="flex h-full min-h-0 min-w-0 flex-col" data-contact-form method="post" action="https://formsubmit.co/futurewebstudio@gmail.com" data-barba-prevent aria-describedby="form-required form-availability">
+      <input type="hidden" name="_subject" value="simplify — nowe zapytanie o organizację przestrzeni" />
+      <input type="hidden" name="_template" value="table" />
+      <input type="hidden" name="rooms" value="" data-rooms-value />
+      <input class="hidden" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <div class="shrink-0 scroll-mt-8 [&[hidden]]:hidden" data-form-progress hidden>
+        <div class="mb-4 flex items-center justify-between gap-3">
+          <p class="text-xs font-semibold text-olive" data-step-status aria-live="polite" aria-atomic="true">Krok 1 z 5 — Twoje dane</p>
+          <span class="shrink-0 text-[11px] text-muted">W Twoim tempie</span>
+        </div>
+        <ol class="grid grid-cols-5 gap-2" aria-label="Etapy formularza">
+          {stepLabels.map((label, index) => <li class="min-w-0"><button type="button" class="group block min-h-11 w-full text-left text-muted disabled:cursor-default data-[state=active]:text-olive data-[state=done]:text-olive enabled:hover:text-ink" data-step-indicator data-step-label={label} aria-label={`Krok ${index + 1}: ${label}`} disabled><span class="mb-2 block h-1 rounded-full bg-ink/10 transition-colors group-data-[state=active]:bg-olive group-data-[state=done]:bg-olive/45" aria-hidden="true"></span><span class="hidden text-[10px] font-medium sm:block">{label}</span><span class="text-xs sm:hidden" aria-hidden="true">0{index + 1}</span></button></li>)}
+        </ol>
+      </div>
+      <p class="mt-3 mb-6 shrink-0 text-[11px] text-muted" id="form-required">Pola z <span aria-hidden="true">*</span> są wymagane. Pozostałe możesz pominąć.</p>
+      <div class="min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain px-1 pb-3 [scrollbar-width:thin] [scrollbar-color:var(--color-olive)_transparent]" data-form-viewport>
+      <fieldset class="[&[hidden]]:hidden" data-form-step>
+        <legend class={legendClass}>Poznajmy się</legend>
+        <p class="mb-6 text-sm leading-relaxed text-muted">Zostaw kontakt do siebie — wrócę do Ciebie, żeby omówić Twoją przestrzeń.</p>
+        <div class="grid gap-5 sm:grid-cols-2">
+          <label class="text-sm font-semibold" for="contact-name">Imię i nazwisko <span aria-hidden="true">*</span><input class={inputClass} id="contact-name" name="name" autocomplete="name" required maxlength="150" /></label>
+          <label class="text-sm font-semibold" for="contact-email">Adres e-mail <span aria-hidden="true">*</span><input class={inputClass} id="contact-email" name="email" type="email" autocomplete="email" required maxlength="254" /></label>
+          <label class="text-sm font-semibold" for="contact-phone">Numer telefonu <span aria-hidden="true">*</span><input class={inputClass} id="contact-phone" name="phone" type="tel" autocomplete="tel" required maxlength="40" /></label>
+          <label class="text-sm font-semibold" for="contact-city">Miasto realizacji usługi <span aria-hidden="true">*</span><input class={inputClass} id="contact-city" name="city" autocomplete="address-level2" required maxlength="150" /></label>
+        </div>
+      </fieldset>
+      <fieldset class="[&[hidden]]:hidden" data-form-step>
+        <legend class={legendClass}>Jakiej usługi potrzebujesz? <span class="text-olive" aria-hidden="true">*</span></legend>
+        <p class="mb-5 text-sm text-muted">Wybierz jedną opcję. Jeśli nie wiesz — pomogę Ci zdecydować.</p>
+        <div class="space-y-2.5">{services.map((service) => <label class={optionClass}><input class="size-4 shrink-0 accent-olive" type="radio" name="service" value={service} required /><span>{service}</span></label>)}</div>
+      </fieldset>
+      <fieldset class="[&[hidden]]:hidden" data-form-step aria-describedby="rooms-hint rooms-error">
+        <legend class={legendClass}>Którą przestrzenią się zajmiemy? <span class="text-olive" aria-hidden="true">*</span></legend>
+        <p class="mb-5 text-sm text-muted" id="rooms-hint">Wybierz co najmniej jedno pomieszczenie. Możesz zaznaczyć kilka.</p>
+        <div class="grid gap-2.5 sm:grid-cols-2">{rooms.map((room) => <label class={optionClass}><input class="size-4 shrink-0 accent-olive" type="checkbox" data-room value={room} /><span>{room}</span></label>)}</div>
+        <p class="mt-3 text-sm text-red-800" id="rooms-error" hidden>Wybierz co najmniej jedno pomieszczenie.</p>
+      </fieldset>
+      <div class="space-y-8 [&[hidden]]:hidden" data-form-step>
+      <fieldset class="space-y-5">
+        <legend class={legendClass}>Co chcesz zmienić?</legend>
+        <p class="text-sm leading-relaxed text-muted">Kilka zdań wystarczy. Możesz też zostawić te pytania na naszą rozmowę.</p>
+        <label class="block text-sm font-semibold" for="contact-goals">Co najbardziej chcesz uzyskać dzięki naszej współpracy?<textarea class:list={[inputClass, 'min-h-36 resize-y font-normal']} id="contact-goals" name="goals" rows="4" maxlength="5000" placeholder="Napisz, co jest dla Ciebie ważne…"></textarea></label>
+        <label class="block text-sm font-semibold" for="contact-timing">Kiedy chcesz rozpocząć współpracę?<input class:list={[inputClass, 'font-normal']} id="contact-timing" name="timing" maxlength="250" placeholder="Np. w przyszłym miesiącu lub jeszcze nie wiem" /></label>
+      </fieldset>
+      </div>
+      <div class="space-y-8 [&[hidden]]:hidden" data-form-step>
+      <fieldset>
+        <legend class={legendClass}>Skąd masz do mnie namiary?</legend>
+        <p class="mb-5 text-sm text-muted">Miło wiedzieć, jak do mnie trafiasz. To pytanie jest opcjonalne.</p>
+        <div class="grid grid-cols-2 gap-3">{sources.map((source) => <label class={optionClass}><input class="mt-0.5 size-5 shrink-0 accent-olive" type="radio" name="source" value={source} /><span>{source}</span></label>)}</div>
+      </fieldset>
+      <div class="rounded-lg border border-ink/10 bg-paper/50 p-4">
+        <label class="flex cursor-pointer items-start gap-3 text-sm font-medium leading-relaxed"><input class="mt-1 size-4 shrink-0 accent-olive" type="checkbox" name="consent" value="accepted" required aria-describedby="contact-consent-text" /><span>Wyrażam zgodę na przetwarzanie moich danych w celu odpowiedzi na zapytanie i kontaktu w sprawie usług. <span aria-hidden="true">*</span></span></label>
+        <details class="mt-3 pl-7">
+        <summary class="w-fit cursor-pointer text-xs text-muted underline underline-offset-4 hover:text-ink">Pełna treść zgody i Twoje prawa</summary>
+        <div class="mt-3 space-y-3 text-xs leading-relaxed text-muted" id="contact-consent-text">
+          <p>Wyrażam zgodę na przetwarzanie moich danych osobowych przez firmę Katarzyna Zaremba, ul. Grafitowa 16, 05-825 Odrano-Wola, NIP: 5291720108, w celu realizacji zapytania zawartego w formularzu oraz dalszego kontaktu w sprawach związanych z oferowanymi usługami. Dane będą przetwarzane zgodnie z Rozporządzeniem Parlamentu Europejskiego i Rady (UE) 2016/679 (RODO).</p>
+          <p>Podanie danych jest dobrowolne, ale konieczne do realizacji powyższego celu.</p>
+          <p>Przysługuje Ci prawo do dostępu do treści swoich danych, ich sprostowania, żądania usunięcia, ograniczenia przetwarzania oraz wycofania zgody w dowolnym momencie.</p>
+        </div>
+        </details>
+      </div>
+      </div>
+      </div>
+      <div class="shrink-0">
+        <div class="flex items-center gap-2 border-t border-ink/10 pt-5">
+          <button class="min-h-12 rounded-lg px-2 py-3 text-xs font-semibold text-muted transition-colors hover:bg-paper hover:text-ink sm:px-4 [&[hidden]]:hidden" type="button" data-form-back hidden>← Wstecz</button>
+          <button class="ml-auto flex min-h-12 min-w-32 items-center justify-between gap-6 rounded-lg bg-olive px-5 py-3 text-sm font-semibold text-paper transition-colors hover:bg-taupe disabled:opacity-60 [&[hidden]]:hidden" type="button" data-form-next hidden>Dalej <span class="text-xl" aria-hidden="true">→</span></button>
+          <button class="ml-auto flex min-h-12 items-center justify-between gap-3 rounded-lg bg-olive px-4 py-3 text-xs font-semibold text-paper transition-colors hover:bg-taupe disabled:cursor-not-allowed disabled:opacity-50 sm:px-5 sm:text-sm [&[hidden]]:hidden" type="submit" disabled>Wyślij zapytanie <span class="text-xl" aria-hidden="true">↗</span></button>
+        </div>
+        <div class="mt-3 h-10"><p class="text-[11px] leading-relaxed text-muted [&[hidden]]:hidden" id="form-availability">Po wysłaniu przejdziesz do weryfikacji i potwierdzenia zgłoszenia.</p><p class="text-[11px] leading-relaxed text-muted [&[hidden]]:hidden" data-form-reassurance>Możesz wrócić do wcześniejszych kroków. Twoje odpowiedzi zostaną zachowane.</p></div>
+        <noscript><p class="mt-4 text-sm leading-relaxed">Włącz JavaScript, aby wysłać formularz, lub <a class="underline underline-offset-4" href={instagramUrl}>napisz do mnie na Instagramie</a>.</p></noscript>
+      </div>
+    </form>
+    </div>
+  </div>
+</section>

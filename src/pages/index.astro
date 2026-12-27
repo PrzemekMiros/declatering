@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionDivider from '../components/shared/SectionDivider.astro';
+import HeaderSection from '../components/home/HeaderSection.astro';
+import HeroSection from '../components/home/HeroSection.astro';
+import IntroSection from '../components/home/IntroSection.astro';
+import ServicesSectionHeader from '../components/home/ServicesSectionHeader.astro';
+import ProcessSection from '../components/home/ProcessSection.astro';
+import SmallStepsSection from '../components/home/SmallStepsSection.astro';
+import EverydaySection from '../components/home/EverydaySection.astro';
+import InspirationSection from '../components/home/InspirationSection.astro';
+import OfferSection from '../components/home/OfferSection.astro';
+import WideImageSection from '../components/home/WideImageSection.astro';
+import ManifestoSection from '../components/home/ManifestoSection.astro';
+import FaqSection from '../components/home/FaqSection.astro';
+import ContactSection from '../components/home/ContactSection.astro';
+import FooterSection from '../components/home/FooterSection.astro';
+---
+
+<BaseLayout title="simplify — Kasia Zaremba | Przestrzeń pod Twoje życie">
+  <a class="fixed -top-24 left-4 z-50 bg-ink px-5 py-3.5 text-white focus:top-4" href="#tresc">Przejdź do treści</a>
+  <HeaderSection />
+  <main id="tresc">
+    <HeroSection />
+    <IntroSection />
+    <ServicesSectionHeader />
+    <SectionDivider />
+    <ProcessSection />
+    <SmallStepsSection />
+    <SectionDivider />
+    <EverydaySection />
+    <InspirationSection />
+    <SectionDivider />
+    <OfferSection />
+    <WideImageSection />
+    <FaqSection />
+    <ContactSection />
+  </main>
+  <FooterSection />
+</BaseLayout>
+

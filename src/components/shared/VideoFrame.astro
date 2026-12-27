@@ -1,0 +1,22 @@
+---
+interface Props { src: string; poster: string; label: string; }
+const { src, poster, label } = Astro.props;
+---
+<figure class="m-0 aspect-[4/5] overflow-hidden bg-photo-border" data-parallax-frame>
+  <video
+    class="block h-full w-full bg-ink object-cover"
+    data-parallax-image
+    src={src}
+    poster={poster}
+    aria-label={label}
+    width="720"
+    height="1280"
+    autoplay
+    muted
+    playsinline
+    loop
+    preload="metadata"
+  >
+    <a href={src}>Obejrzyj film: {label}</a>
+  </video>
+</figure>

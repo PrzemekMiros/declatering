@@ -1,0 +1,22 @@
+---
+import ArrowLink from '../shared/ArrowLink.astro';
+import { instagramUrl } from '../../data/site';
+const steps = [
+  { title: 'Twoja przestrzeń', text: 'Napisz, którą częścią domu chcesz się zająć. Może to być jedna szafa, kuchnia albo miejsce, które od dawna odkładasz na później.' },
+  { title: 'Twoja codzienność', text: 'Co najbardziej Ci przeszkadza? Ciągłe szukanie rzeczy, nadmiar ubrań, a może brak miejsca na to, co lubisz?' },
+  { title: 'Twoje potrzeby', text: 'Opowiedz, co chcesz zmienić i jak wyobrażasz sobie wygodniejszy dzień. Nie potrzebujesz gotowego planu.' },
+];
+---
+<section class="mx-auto w-[90%] max-w-[90rem] border-t border-line pt-14 pb-20 md:w-[88%] md:pt-20 md:pb-28" aria-labelledby="first-message-title">
+  <div class="mb-12 grid gap-5 md:grid-cols-2 md:gap-[9%]">
+    <h2 class="max-w-lg text-3xl font-semibold leading-[1.07] tracking-[-0.045em] md:text-5xl" id="first-message-title">JEDNA WIADOMOŚĆ.<br />DOBRY POCZĄTEK.</h2>
+    <p class="max-w-md self-end text-sm leading-relaxed text-muted md:text-base">Nie wiesz, co napisać? Te trzy rzeczy pomogą mi poznać Twoją sytuację. Tyle wystarczy na początek.</p>
+  </div>
+  <div class="grid gap-8 md:grid-cols-3 md:gap-10">
+    {steps.map((step, index) => <article class="border-t border-line pt-5"><span class="text-[11px] font-semibold text-olive">0{index + 1}</span><h3 class="mt-6 mb-4 text-xl font-semibold tracking-tight">{step.title}</h3><p class="text-sm leading-relaxed text-muted">{step.text}</p></article>)}
+  </div>
+  <div class="mt-14 flex flex-col gap-8 bg-surface p-7 md:mt-20 md:flex-row md:items-center md:justify-between md:p-12">
+    <p class="max-w-lg text-2xl font-medium leading-tight tracking-tight md:text-3xl">Nie musisz najpierw sprzątać.<br /><span class="font-serif italic text-olive">Po prostu napisz.</span></p>
+    <ArrowLink href={instagramUrl} label="POROZMAWIAJMY" external />
+  </div>
+</section>
