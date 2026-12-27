@@ -1,4 +1,6 @@
 ---
+import { withBase } from '../../utils/urls';
+
 import { galleryPhotos } from '../../data/gallery';
 ---
 
@@ -14,7 +16,7 @@ import { galleryPhotos } from '../../data/gallery';
         <div class="photo-slot w-(--card-width) shrink-0 basis-(--card-width) snap-center translate-y-[var(--lift,0px)]" role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${galleryPhotos.length}`}>
           <button class="photo relative block w-full origin-top scale-[var(--scale,1)] border-0 bg-gallery-frame p-[11px] pb-2.5 text-inherit hover:bg-[#fffdf6] [&_img]:block [&_img]:aspect-square [&_img]:h-auto [&_img]:w-full [&_img]:object-cover [&_img]:select-none" data-photo={index} aria-label={`Enlarge photo: ${photo.caption}`}>
             <span class="clothespin absolute -top-7 left-[calc(50%_-_6px)] z-10 h-[33px] w-3 rounded-[3px] bg-linear-to-r from-[#c59c68] via-[#e6c694] to-[#b98f5c] shadow-[inset_0_1px_2px_#f4dbb8] after:absolute after:top-[9px] after:left-[5px] after:h-3.5 after:w-0.5 after:rounded-sm after:bg-[#a38359] after:content-['']" aria-hidden="true"></span>
-            <img src={photo.src} alt={photo.alt} width="480" height="480" loading={index === 3 ? 'eager' : 'lazy'} draggable="false" />
+            <img src={withBase(photo.src)} alt={photo.alt} width="480" height="480" loading={index === 3 ? 'eager' : 'lazy'} draggable="false" />
             <span class="photo-caption block pt-[11px] font-serif text-xl leading-tight tracking-[-0.8px] whitespace-nowrap sm:text-[clamp(17px,1.17vw,23px)]">{photo.caption}</span>
           </button>
         </div>
@@ -36,7 +38,7 @@ import { galleryPhotos } from '../../data/gallery';
     <div class="photo-grid grid grid-cols-1 gap-6 sm:grid-cols-2 [&_figure]:m-0 [&_figure]:bg-gallery-frame [&_figure]:p-3 [&_img]:block [&_img]:aspect-square [&_img]:h-auto [&_img]:w-full [&_img]:object-cover [&_figcaption]:pt-3.5 [&_figcaption]:pb-1 [&_figcaption]:text-center [&_figcaption]:font-serif [&_figcaption]:text-[22px]">
       {galleryPhotos.map((photo, index) => (
         <figure id={`gallery-photo-${index}`}>
-          <img src={photo.src} alt={photo.alt} width="800" height="800" loading="lazy" />
+          <img src={withBase(photo.src)} alt={photo.alt} width="800" height="800" loading="lazy" />
           <figcaption>{photo.caption}</figcaption>
         </figure>
       ))}

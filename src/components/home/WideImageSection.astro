@@ -1,1 +1,4 @@
-<section class="mx-auto w-[90%] max-w-[90rem] md:w-[88%]" aria-label="Dom, w którym jest miejsce na życie"><figure class="m-0 bg-photo-border"><div class="aspect-[1.2] overflow-hidden md:aspect-[2.1]" data-parallax-frame><img class="h-full w-full object-cover" data-parallax-image src="/images/home/interior.jpg" alt="Otwarta jadalnia pełna dziennego światła, z dużym drewnianym stołem" width="1600" height="850" loading="lazy" /></div></figure></section>
+---
+import { withBase } from '../../utils/urls';
+---
+<section class="mx-auto w-[90%] max-w-[90rem] md:w-[88%]" aria-label="Dom, w którym jest miejsce na życie"><figure class="m-0 bg-photo-border"><div class="aspect-[1.2] overflow-hidden md:aspect-[2.1]" data-parallax-frame><img class="h-full w-full object-cover" data-parallax-image src={withBase('/images/home/interior.jpg')} alt="Otwarta jadalnia pełna dziennego światła, z dużym drewnianym stołem" width="1600" height="850" loading="lazy" /></div></figure></section>

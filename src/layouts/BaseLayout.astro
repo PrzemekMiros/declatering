@@ -1,4 +1,6 @@
 ---
+import { withBase, withoutBase } from '../utils/urls';
+
 import '../styles/global.css';
 import PageTransition from '../components/shared/PageTransition.astro';
 interface Props { title: string; }
@@ -10,13 +12,13 @@ const { title } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Organizuję przestrzeń pod Twoje życie, nie odwrotnie. Kasia Zaremba — simplify. Decluttering i systemy organizacji dopasowane do Ciebie, nie do idealnego obrazka." />
-    <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=2" />
-    <link rel="apple-touch-icon" href="/images/brand/simplify-logo.png" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href={withBase('/favicon.svg?v=2')} />
+    <link rel="apple-touch-icon" href={withBase('/images/brand/simplify-logo.png')} />
     <meta name="theme-color" content="#5c594c" />
     <title>{title}</title>
   </head>
   <body data-barba="wrapper" class="[&_button]:cursor-pointer [&_:focus-visible]:outline-1 [&_:focus-visible]:outline-offset-0 [&_:focus-visible]:outline-focus motion-reduce:[&_*]:transition-none motion-reduce:[&_*]:animate-none">
-    <div data-barba="container" data-barba-namespace={Astro.url.pathname.replace(/\//g, '') || 'home'}><slot /></div>
+    <div data-barba="container" data-barba-namespace={withoutBase(Astro.url.pathname).replace(/\//g, '') || 'home'}><slot /></div>
     <PageTransition />
     <p class="sr-only" data-route-announcer role="status" aria-live="polite" aria-atomic="true"></p>
   </body>

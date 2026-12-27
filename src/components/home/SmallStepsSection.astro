@@ -1,8 +1,10 @@
 ---
+import { withBase } from '../../utils/urls';
+
 import ArrowLink from '../shared/ArrowLink.astro';
 ---
 <section class="mx-auto w-[84%] max-w-[54.5rem] md:w-3/5 pt-0 pb-16 md:pt-6 md:pb-24" id="pierwszy-krok" aria-labelledby="small-steps-title">
   <h2 class="mb-6 text-[clamp(2rem,3.15vw,2.875rem)] font-bold leading-[1.06] tracking-[-0.045em] text-balance" id="small-steps-title">NIE MUSISZ ROBIĆ<br />WSZYSTKIEGO NARAZ.</h2>
   <p class="my-6 leading-relaxed italic">Możesz zacząć od szuflady, która nie chce się domknąć. Od ubrań, których już nie nosisz. Od blatu, na którym zawsze coś leży. Mała zmiana też robi miejsce — w domu i w głowie.</p>
-  <ArrowLink href="/kontakt/" label="ZNAJDŹMY TWÓJ PIERWSZY KROK" />
+  <ArrowLink href={withBase('/kontakt/')} label="ZNAJDŹMY TWÓJ PIERWSZY KROK" />
 </section>

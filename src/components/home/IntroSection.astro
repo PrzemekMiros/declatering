@@ -1,4 +1,6 @@
 ---
+import { withBase } from '../../utils/urls';
+
 import ArrowLink from '../shared/ArrowLink.astro';
 import PhotoFrame from '../shared/PhotoFrame.astro';
 ---
@@ -11,8 +13,8 @@ import PhotoFrame from '../shared/PhotoFrame.astro';
     <div class="mt-8 border border-line [&_a]:border-0 [&_a]:border-t [&_a]:border-line">
       <p class="m-0 border-b border-line px-4 py-4 text-[11px] font-medium tracking-wide md:px-5 [&_span]:mr-2 [&_span]:text-olive"><span>⊙</span> SIMPLIFY · KASIA ZAREMBA</p>
       <dl class="px-4 py-5 text-[11px] md:px-5 md:text-xs [&>div]:flex [&>div]:justify-between [&>div]:gap-3 [&>div]:py-1.5 [&_dd]:text-right [&_dt]:text-muted"><div><dt>Co porządkujemy?</dt><dd>Przestrzeń i nawyki</dd></div><div><dt>Jak działamy?</dt><dd>W Twoim tempie</dd></div></dl>
-      <ArrowLink href="/kontakt/" label="POROZMAWIAJMY" wide /><ArrowLink href="/oferta/" label="ZOBACZ, W CZYM POMAGAM" wide /><ArrowLink href="/jak-pracuje/" label="POZNAJ MÓJ SPOSÓB PRACY" wide />
+      <ArrowLink href={withBase('/kontakt/')} label="POROZMAWIAJMY" wide /><ArrowLink href={withBase('/oferta/')} label="ZOBACZ, W CZYM POMAGAM" wide /><ArrowLink href={withBase('/jak-pracuje/')} label="POZNAJ MÓJ SPOSÓB PRACY" wide />
     </div>
   </div>
-  <div class="relative"><PhotoFrame src="/images/home/closet.jpg" alt="Drewniana szafka z miejscem na ręczniki i codzienne drobiazgi" /><span class="absolute -left-3 bottom-10 flex size-26 -rotate-12 flex-col items-center justify-center rounded-full border border-taupe bg-paper text-center outline-6 outline-paper md:-left-10 md:bottom-12 md:size-30 [&_small]:text-[6px] [&_small]:tracking-[0.12em] [&_strong]:my-2.5 [&_strong]:text-xl [&_strong]:font-medium [&_strong]:leading-none [&_strong]:tracking-tight [&_strong]:whitespace-nowrap"><small>PO TWOJEMU · BEZ PRESJI</small><strong>mniej<br />znaczy lżej.</strong><small>SIMPLIFY · KASIA ZAREMBA</small></span></div>
+  <div class="relative"><PhotoFrame src={withBase('/images/home/closet.jpg')} alt="Drewniana szafka z miejscem na ręczniki i codzienne drobiazgi" /><span class="absolute -left-3 bottom-10 flex size-26 -rotate-12 flex-col items-center justify-center rounded-full border border-taupe bg-paper text-center outline-6 outline-paper md:-left-10 md:bottom-12 md:size-30 [&_small]:text-[6px] [&_small]:tracking-[0.12em] [&_strong]:my-2.5 [&_strong]:text-xl [&_strong]:font-medium [&_strong]:leading-none [&_strong]:tracking-tight [&_strong]:whitespace-nowrap"><small>PO TWOJEMU · BEZ PRESJI</small><strong>mniej<br />znaczy lżej.</strong><small>SIMPLIFY · KASIA ZAREMBA</small></span></div>
 </section>

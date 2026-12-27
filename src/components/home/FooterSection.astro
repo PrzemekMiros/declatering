@@ -1,4 +1,6 @@
 ---
+import { withBase, withoutBase } from '../../utils/urls';
+
 import BrandMark from '../shared/BrandMark.astro';
 import { instagramUrl } from '../../data/site';
 interface Props { compact?: boolean; }
@@ -24,7 +26,7 @@ const links = [
         <p class="mb-8 flex items-center gap-3 text-[11px] font-bold xl:mb-10 xl:text-xs"><span class="text-base" aria-hidden="true">⊙</span> SIMPLIFY</p>
         <h2 class="mb-5 text-3xl font-bold leading-[1.08] tracking-tight xl:text-[2.4rem]">MNIEJ RZECZY.<br />WIĘCEJ ŻYCIA.</h2>
         <p class="max-w-md text-[15px] leading-[1.65] text-paper/85 xl:text-[17px]">Organizuję przestrzeń pod Twoje życie, nie odwrotnie. Systemy dopasowane do Ciebie, nie do idealnego obrazka.</p>
-        <a class="mt-10 flex w-fit items-center gap-4 pt-4 text-base leading-relaxed lg:mt-auto xl:gap-5 xl:text-lg" href="/kontakt/">
+        <a class="mt-10 flex w-fit items-center gap-4 pt-4 text-base leading-relaxed lg:mt-auto xl:gap-5 xl:text-lg" href={withBase('/kontakt/')}>
           <BrandMark compact />
           <span><strong class="font-semibold">Masz pytania?</strong><br /><span class="text-paper/80">Porozmawiajmy <span aria-hidden="true">↗</span></span></span>
         </a>
@@ -32,7 +34,7 @@ const links = [
       <div class="border-t border-paper/35 pt-7 lg:border-t-0 lg:border-l lg:px-7 lg:pt-0 xl:px-9">
         <p class="mb-4 flex items-center gap-3 text-[11px] font-bold xl:text-xs"><span class="text-base" aria-hidden="true">⊙</span> TWOJA PRZESTRZEŃ</p>
         <nav aria-label="Usługi w stopce">
-          {services.map((link) => <a class="group flex min-h-17 items-center justify-between gap-5 border-b border-paper/35 py-5 text-sm font-bold tracking-tight last:border-b-0 xl:min-h-19 xl:text-base" href={link.href} data-barba-prevent={link.href.includes('#') && Astro.url.pathname.replace(/\/$/, '') === '/oferta' || undefined}>
+          {services.map((link) => <a class="group flex min-h-17 items-center justify-between gap-5 border-b border-paper/35 py-5 text-sm font-bold tracking-tight last:border-b-0 xl:min-h-19 xl:text-base" href={withBase(link.href)} data-barba-prevent={link.href.includes('#') && withoutBase(Astro.url.pathname).replace(/\/$/, '') === '/oferta' || undefined}>
             <span>{link.label}</span>
             <svg class="size-6 shrink-0 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.3" /></svg>
           </a>)}
@@ -43,7 +45,7 @@ const links = [
           <div>
             <p class="mb-6 flex items-center gap-3 text-[11px] font-bold xl:text-xs"><span class="text-base" aria-hidden="true">⊙</span> NA SKRÓTY</p>
             <nav class="flex flex-col items-start text-base text-paper/85 xl:text-lg [&_a]:py-2 [&_a:hover]:underline [&_a]:underline-offset-4" aria-label="Nawigacja w stopce">
-              {links.map((link) => <a href={link.href}>{link.label}</a>)}
+              {links.map((link) => <a href={withBase(link.href)}>{link.label}</a>)}
             </nav>
           </div>
           <a class="grid size-14 shrink-0 place-items-center rounded-full border border-paper/40 transition-colors hover:bg-paper/10 xl:size-16" href={instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Instagram Kasi Zaremby (nowa karta)">

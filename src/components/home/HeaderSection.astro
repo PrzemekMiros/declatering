@@ -1,4 +1,6 @@
 ---
+import { withBase, withoutBase } from '../../utils/urls';
+
 import BrandMark from '../shared/BrandMark.astro';
 import { instagramUrl, navigation } from '../../data/site';
 ---
@@ -14,14 +16,14 @@ import { instagramUrl, navigation } from '../../data/site';
   </div>
   <div class="relative mx-auto mb-6 flex min-h-18 w-[90%] max-w-[90rem] items-center justify-between border-b border-ink/60 md:w-[88%] xl:mb-7 xl:min-h-20">
     <nav class="hidden items-center gap-8 xl:flex" aria-label="Oferta i współpraca">
-      {navigation.filter((link) => ['/oferta/', '/jak-pracuje/'].includes(link.href)).map((link) => <a class="flex min-h-12 items-center py-4 text-base font-bold tracking-tight transition-colors hover:text-olive" href={link.href} aria-current={Astro.url.pathname.replace(/\/$/, '') === link.href.replace(/\/$/, '') ? 'page' : undefined}>{link.label.toLocaleUpperCase('pl')}</a>)}
+      {navigation.filter((link) => ['/oferta/', '/jak-pracuje/'].includes(link.href)).map((link) => <a class="flex min-h-12 items-center py-4 text-base font-bold tracking-tight transition-colors hover:text-olive" href={withBase(link.href)} aria-current={withoutBase(Astro.url.pathname).replace(/\/$/, '') === link.href.replace(/\/$/, '') ? 'page' : undefined}>{link.label.toLocaleUpperCase('pl')}</a>)}
     </nav>
-    <a class="absolute top-4 left-1/2 z-20 -translate-x-1/2 rounded-full border-8 border-paper bg-paper md:top-3 xl:top-6" href="/" aria-label="simplify — strona główna"><BrandMark /></a>
+    <a class="absolute top-4 left-1/2 z-20 -translate-x-1/2 rounded-full border-8 border-paper bg-paper md:top-3 xl:top-6" href={withBase('/')} aria-label="simplify — strona główna"><BrandMark /></a>
     <button class="group/menu ml-auto flex min-h-12 items-center gap-3 bg-transparent py-3 pl-3 text-xs font-bold tracking-wide xl:hidden" data-menu-toggle aria-expanded="false" aria-controls="main-navigation">
       <span>MENU</span><span class="relative block h-4 w-5" aria-hidden="true"><span class="absolute top-1 left-0 h-px w-5 bg-current transition-transform group-aria-expanded/menu:translate-y-1 group-aria-expanded/menu:rotate-45"></span><span class="absolute bottom-1 left-0 h-px w-5 bg-current transition-transform group-aria-expanded/menu:-translate-y-1 group-aria-expanded/menu:-rotate-45"></span></span>
     </button>
     <nav id="main-navigation" class="absolute top-full -right-px -left-px z-30 hidden flex-col border border-line bg-paper px-6 pt-5 pb-4 shadow-lg shadow-ink/5 group-data-[menu-open]/header:flex xl:static xl:ml-auto xl:flex xl:w-auto xl:flex-row xl:items-center xl:justify-end xl:gap-8 xl:border-0 xl:bg-transparent xl:p-0 xl:shadow-none [&_a]:border-b [&_a]:border-line/60 [&_a]:py-4 [&_a]:text-xs [&_a]:font-bold [&_a]:tracking-tight [&_a]:transition-colors [&_a:hover]:text-olive xl:[&_a]:whitespace-nowrap xl:[&_a]:border-0 xl:[&_a]:text-base" aria-label="Nawigacja główna">
-      {navigation.map((link) => <a class:list={{ 'xl:hidden': ['/oferta/', '/jak-pracuje/'].includes(link.href) }} href={link.href} aria-current={Astro.url.pathname.replace(/\/$/, '') === link.href.replace(/\/$/, '') ? 'page' : undefined}>{link.label.toLocaleUpperCase('pl')}{link.href === '/kontakt/' && <span aria-hidden="true"> ↗</span>}</a>)}
+      {navigation.map((link) => <a class:list={{ 'xl:hidden': ['/oferta/', '/jak-pracuje/'].includes(link.href) }} href={withBase(link.href)} aria-current={withoutBase(Astro.url.pathname).replace(/\/$/, '') === link.href.replace(/\/$/, '') ? 'page' : undefined}>{link.label.toLocaleUpperCase('pl')}{link.href === '/kontakt/' && <span aria-hidden="true"> ↗</span>}</a>)}
     </nav>
   </div>
 </header>

@@ -1,7 +1,9 @@
 ---
+import { withBase } from '../../utils/urls';
+
 interface Props { href: string; label: string; wide?: boolean; external?: boolean; }
 const { href, label, wide = false, external = false } = Astro.props;
 ---
-<a class:list={['group min-h-12 items-center justify-between gap-5 border border-line px-4 py-3.5 text-[11px] font-semibold leading-relaxed tracking-wide transition-colors duration-200 hover:border-taupe hover:bg-taupe hover:text-paper md:px-5', wide ? 'flex w-full' : 'inline-flex']} href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>
+<a class:list={['group min-h-12 items-center justify-between gap-5 border border-line px-4 py-3.5 text-[11px] font-semibold leading-relaxed tracking-wide transition-colors duration-200 hover:border-taupe hover:bg-taupe hover:text-paper md:px-5', wide ? 'flex w-full' : 'inline-flex']} href={withBase(href)} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>
   <span>{label}{external && <span class="sr-only"> (otwiera nową kartę)</span>}</span><svg class="size-5 shrink-0 transition-transform duration-200 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.3" /></svg>
 </a>

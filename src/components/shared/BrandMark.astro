@@ -1,9 +1,11 @@
 ---
+import { withBase } from '../../utils/urls';
+
 interface Props { compact?: boolean; }
 const { compact = false } = Astro.props;
 ---
 <img
-  src="/images/brand/simplify-logo.webp"
+  src={withBase('/images/brand/simplify-logo.webp')}
   width="512"
   height="512"
   alt="simplify — Kasia Zaremba"

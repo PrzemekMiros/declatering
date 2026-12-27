@@ -1,4 +1,6 @@
 ---
+import { withBase } from '../../utils/urls';
+
 const photos = [
   { src: 'snapshot.jpg', width: 720, height: 1280, alt: 'Talerze, kubki i garnki uporządkowane w czerwonych szufladach kuchennych', label: 'KUCHNIA POD RĘKĄ' },
   { src: 'snapshot2.jpg', width: 720, height: 1280, alt: 'Plecione kosze z etykietami na woreczki i zapasy na półkach', label: 'KAŻDA RZECZ MA SWOJE MIEJSCE' },
@@ -7,5 +9,5 @@ const photos = [
 ];
 ---
 <section class="mb-16 grid grid-cols-2 gap-3 md:mt-10 md:mb-28 md:grid-cols-4 md:gap-5" id="inspiracje" aria-label="Inspiracje do organizacji przestrzeni">
-  {photos.map((photo) => <figure class="m-0 bg-photo-border"><div class="aspect-[2/3] overflow-hidden"><img class="h-full w-full object-cover" src={`/images/gallery/${encodeURIComponent(photo.src)}`} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" /></div><figcaption class="px-3 py-4 text-[9px] font-medium leading-relaxed tracking-wide text-muted md:px-5 md:text-[10px]">{photo.label}</figcaption></figure>)}
+  {photos.map((photo) => <figure class="m-0 bg-photo-border"><div class="aspect-[2/3] overflow-hidden"><img class="h-full w-full object-cover" src={withBase(`/images/gallery/${encodeURIComponent(photo.src)}`)} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" /></div><figcaption class="px-3 py-4 text-[9px] font-medium leading-relaxed tracking-wide text-muted md:px-5 md:text-[10px]">{photo.label}</figcaption></figure>)}
 </section>

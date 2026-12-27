@@ -1,4 +1,6 @@
 ---
+import { withBase } from '../../utils/urls';
+
 import ArrowLink from '../shared/ArrowLink.astro';
 
 const questions = [
@@ -35,7 +37,7 @@ const questions = [
       <p class="mb-5 text-[10px] font-bold tracking-[0.09em] text-olive md:text-[11px]">W TWOIM TEMPIE. BEZ NIEDOMÓWIEŃ.</p>
       <h2 class="mb-6 text-[clamp(2rem,3.15vw,2.875rem)] font-bold leading-[1.06] tracking-[-0.045em]" id="faq-title">MASZ PYTANIA?<br />TO NATURALNE.</h2>
       <p class="mb-8 max-w-sm text-[15px] leading-relaxed text-muted">Tu znajdziesz odpowiedzi na pytania o wspólne porządkowanie przestrzeni. A jeśli chcesz porozmawiać o swojej sytuacji — napisz.</p>
-      <ArrowLink href="/kontakt/" label="ZADAJ SWOJE PYTANIE" />
+      <ArrowLink href={withBase('/kontakt/')} label="ZADAJ SWOJE PYTANIE" />
     </div>
     <div class="border-t border-line">
       {questions.map(({ question, answer }, index) => (
