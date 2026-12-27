@@ -4,6 +4,18 @@ export function initNavigation() {
     const menuToggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
     const header = document.querySelector<HTMLElement>('[data-site-header]');
     const nav = document.getElementById('main-navigation');
+    const topbar = header?.querySelector<HTMLElement>('[data-header-topbar]');
+    const updateSticky = () => {
+      if (header && topbar) header.toggleAttribute('data-stuck', window.scrollY >= topbar.offsetHeight);
+    };
+    const measureHeader = () => {
+      if (header && topbar) header.style.setProperty('--header-offset', `-${topbar.offsetHeight}px`);
+      updateSticky();
+    };
+    const resize = new ResizeObserver(measureHeader);
+    if (topbar) resize.observe(topbar);
+    measureHeader();
+    window.addEventListener('scroll', updateSticky, { passive: true, signal });
     function closeMenu() {
       menuToggle?.setAttribute('aria-expanded', 'false');
       header?.removeAttribute('data-menu-open');
@@ -24,5 +36,5 @@ export function initNavigation() {
       if (event.relatedTarget instanceof Node && !header.contains(event.relatedTarget)) closeMenu();
     }, { signal });
     window.matchMedia('(min-width: 1280px)').addEventListener('change', closeMenu, { signal });
-    document.addEventListener('simplify:before-leave', () => controller.abort(), { once: true });
+    document.addEventListener('simplify:before-leave', () => { controller.abort(); resize.disconnect(); }, { once: true });
 }

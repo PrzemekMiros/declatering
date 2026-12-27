@@ -5,15 +5,21 @@ import '../styles/global.css';
 import PageTransition from '../components/shared/PageTransition.astro';
 interface Props { title: string; }
 const { title } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const markdownSlug = withoutBase(Astro.url.pathname).replaceAll('/', '') || 'index';
 ---
 <!doctype html>
 <html lang="pl" class="scroll-smooth scroll-pt-8 bg-paper font-sans text-ink antialiased selection:bg-olive/20 motion-reduce:scroll-auto">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Organizuję przestrzeń pod Twoje życie, nie odwrotnie. Kasia Zaremba — simplify. Decluttering i systemy organizacji dopasowane do Ciebie, nie do idealnego obrazka." />
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" type="application/xml" href={withBase('/sitemap-index.xml')} />
+    <link rel="alternate" type="text/markdown" href={withBase(`/content/${markdownSlug}.md`)} title="Treść strony w Markdown" />
+    <link rel="describedby" type="text/plain" href={withBase('/llms.txt')} title="Informacje o serwisie" />
+    <meta name="description" content="Organizuję przestrzeń pod Twoje życie, nie odwrotnie. Kasia Zaremba - simplify. Decluttering i systemy organizacji dopasowane do Ciebie, nie do idealnego obrazka." />
     <link rel="icon" type="image/svg+xml" sizes="any" href={withBase('/favicon.svg?v=2')} />
-    <link rel="apple-touch-icon" href={withBase('/images/brand/simplify-logo.png')} />
+    <link rel="apple-touch-icon" href={withBase('/images/brand/simplify-seal.png')} />
     <meta name="theme-color" content="#5c594c" />
     <title>{title}</title>
   </head>

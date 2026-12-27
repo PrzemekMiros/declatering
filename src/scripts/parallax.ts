@@ -45,6 +45,16 @@ export function initParallax() {
         },
       }));
     });
+    main.querySelectorAll<HTMLElement>('[data-scroll-logo]').forEach((logo) => {
+      animations.push(gsap.fromTo(logo, { rotation: 0 }, {
+        rotation: 180, ease: 'none',
+        scrollTrigger: {
+          trigger: logo.parentElement,
+          start: 'clamp(top bottom)', end: 'clamp(bottom top)',
+          scrub: true, invalidateOnRefresh: true,
+        },
+      }));
+    });
     const onPause = (event: Event) => {
       const paused = (event as CustomEvent<boolean>).detail;
       animations.forEach((animation) => {

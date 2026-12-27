@@ -47,7 +47,7 @@ export function initContactForm() {
       if (position === index) indicator.setAttribute('aria-current', 'step');
       else indicator.removeAttribute('aria-current');
     });
-    status.textContent = `Krok ${index + 1} z ${steps.length} — ${names[index]}`;
+    status.textContent = `Krok ${index + 1} z ${steps.length} - ${names[index]}`;
     back.hidden = index === 0;
     next.hidden = index === steps.length - 1;
     submit.hidden = index !== steps.length - 1;

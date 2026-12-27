@@ -1,0 +1,7 @@
+export const services = [
+  { title: 'Decluttering (pozbywaniu się nadmiaru rzeczy)', image: 'service-decluttering', alt: 'Uporządkowana dębowa szafa z ubraniami i wiklinowymi koszami', tag: '01 / MNIEJ RZECZY', text: 'Zostaw to, co Ci służy. Bez oceniania i wyrzucania na siłę.', href: '/oferta/#odgracanie', cta: 'Więcej' },
+  { title: 'Organizacja przestrzeni', image: 'service-organization', alt: 'Dębowa spiżarnia z pojemnikami, ceramiką i koszami', tag: '02 / WIĘCEJ ŁATWOŚCI', text: 'Wszystko pod ręką. System dopasowany do Ciebie i domowników.', href: '/oferta/#organizacja', cta: 'Więcej' },
+  { title: 'Decluttering i pakowanie przed przeprowadzką', image: 'service-packing', alt: 'Kartony i naczynia przygotowane do pakowania przed przeprowadzką', tag: '03 / PRZED PRZEPROWADZKĄ', text: 'Wybierz, co zabierasz. Uporządkuj i spakuj rzeczy do nowego miejsca.', href: '/oferta/#przed-przeprowadzka', cta: 'Więcej' },
+  { title: 'Rozpakowanie i organizacja po przeprowadzce', image: 'service-unpacking', alt: 'Organizacja półek i rozpakowywanie rzeczy w nowym domu', tag: '04 / W NOWYM DOMU', text: 'Rozpakuj się i znajdź wygodne miejsce dla każdej rzeczy.', href: '/oferta/#po-przeprowadzce', cta: 'Więcej' },
+  { title: 'Konsultacja organizacji przestrzeni', image: 'service-consultation', alt: 'Notatnik z planem pomieszczenia i miarka na drewnianym stole', tag: '05 / TWÓJ PLAN DZIAŁANIA', text: 'Porozmawiajmy o Twoich potrzebach. Ustalmy, co zmienić i od czego zacząć.', href: '/oferta/#konsultacja', cta: 'Więcej' },
+];

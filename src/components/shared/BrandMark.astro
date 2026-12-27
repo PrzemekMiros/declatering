@@ -5,11 +5,11 @@ interface Props { compact?: boolean; }
 const { compact = false } = Astro.props;
 ---
 <img
-  src={withBase('/images/brand/simplify-logo.webp')}
+  src={withBase('/images/brand/simplify-seal.png')}
   width="512"
   height="512"
-  alt="simplify — Kasia Zaremba"
-  class:list={['block shrink-0 rounded-full bg-paper object-contain', compact ? 'size-20' : 'size-20 md:size-24 xl:size-28']}
+  alt="simplify - Kasia Zaremba"
+  class:list={['block shrink-0 rounded-full bg-paper object-contain', compact ? 'size-20' : 'size-20 md:size-24 xl:size-24']}
   loading={compact ? 'lazy' : 'eager'}
   decoding="async"
 />

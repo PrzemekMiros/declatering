@@ -1,5 +1,11 @@
 # simplify logo
 
+Current website asset: `simplify-seal.png`. Black and ivory circular seal with
+a tall SZ monogram, concentric outlines, and the inscriptions KASIA ZAREMBA
+and SIMPLIFY YOUR SPACE. Generated with imagegen from the user's visual reference.
+Used in the header, footer, rotating intro badge, and Apple touch icon.
+The older logo files below are retained as previous versions.
+
 Generated with the built-in imagegen tool for this project.
 
 - `simplify-logo.png`: original high-resolution artwork with transparency.

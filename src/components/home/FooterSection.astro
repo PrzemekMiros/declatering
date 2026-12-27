@@ -6,10 +6,11 @@ import { instagramUrl } from '../../data/site';
 interface Props { compact?: boolean; }
 const { compact = false } = Astro.props;
 const services = [
-  { label: 'DECLUTTERING', href: '/oferta/#odgracanie' },
-  { label: 'ORGANIZACJA', href: '/oferta/#organizacja' },
-  { label: 'JAK PRACUJĘ', href: '/jak-pracuje/' },
-  { label: 'POROZMAWIAJMY', href: '/kontakt/' },
+  { label: 'Decluttering', href: '/oferta/#odgracanie' },
+  { label: 'Organizacja przestrzeni', href: '/oferta/#organizacja' },
+  { label: 'Decluttering przed przeprowadzką', href: '/oferta/#przed-przeprowadzka' },
+  { label: 'Organizacja po przeprowadzce', href: '/oferta/#po-przeprowadzce' },
+  { label: 'Konsultacja organizacji przestrzeni', href: '/oferta/#konsultacja' },
 ];
 const links = [
   { label: 'O mnie', href: '/o-mnie/' },
@@ -32,7 +33,7 @@ const links = [
         </a>
       </div>
       <div class="border-t border-paper/35 pt-7 lg:border-t-0 lg:border-l lg:px-7 lg:pt-0 xl:px-9">
-        <p class="mb-4 flex items-center gap-3 text-[11px] font-bold xl:text-xs"><span class="text-base" aria-hidden="true">⊙</span> TWOJA PRZESTRZEŃ</p>
+        <p class="mb-4 flex items-center gap-3 text-[11px] font-bold xl:text-xs"><span class="text-base" aria-hidden="true">⊙</span>W CZYM MOGĘ POMÓC</p>
         <nav aria-label="Usługi w stopce">
           {services.map((link) => <a class="group flex min-h-17 items-center justify-between gap-5 border-b border-paper/35 py-5 text-sm font-bold tracking-tight last:border-b-0 xl:min-h-19 xl:text-base" href={withBase(link.href)} data-barba-prevent={link.href.includes('#') && withoutBase(Astro.url.pathname).replace(/\/$/, '') === '/oferta' || undefined}>
             <span>{link.label}</span>

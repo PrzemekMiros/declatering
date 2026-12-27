@@ -75,7 +75,12 @@ function scrollToDestination(url: string, restore: boolean) {
   const saved = restore ? scrollPositions.get(destination.href) : undefined;
   if (saved) window.scrollTo({ left: saved.x, top: saved.y, behavior: 'instant' });
   else if (target) {
-    const offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    const header = document.querySelector<HTMLElement>('[data-site-header]');
+    const topbar = header?.querySelector<HTMLElement>('[data-header-topbar]');
+    const offset = Math.max(
+      parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0,
+      header ? header.offsetHeight - (topbar?.offsetHeight || 0) + 24 : 0,
+    );
     window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - offset, behavior: 'instant' });
   } else window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
 }
@@ -117,6 +122,11 @@ barba.init({
       document.title = page.title;
       const description = page.querySelector<HTMLMetaElement>('meta[name="description"]');
       if (description) document.querySelector('meta[name="description"]')?.setAttribute('content', description.content);
+      for (const selector of ['link[rel="canonical"]', 'link[rel="alternate"][type="text/markdown"]']) {
+        const incoming = page.querySelector(selector);
+        const existing = document.querySelector(selector);
+        if (incoming && existing) existing.setAttribute('href', incoming.getAttribute('href')!);
+      }
     },
     async enter({ next, trigger }) {
       startPage();
@@ -140,9 +150,28 @@ document.addEventListener('click', (event) => {
   if (!navigating) return;
   if (event.target instanceof Element && event.target.closest('a')) event.preventDefault();
 }, true);
+// Reopen and position same-page offers even when the URL hash has not changed.
+// Browsers do not emit hashchange for a second click on the same fragment.
+const anchorController = new AbortController();
+document.addEventListener('click', (event) => {
+  if (event.defaultPrevented || navigating || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href]') : null;
+  if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
+  const destination = new URL(link.href, location.href);
+  if (!destination.hash || destination.origin !== location.origin || destination.pathname !== location.pathname || destination.search !== location.search) return;
+  let target: HTMLElement | null;
+  try { target = document.getElementById(decodeURIComponent(destination.hash.slice(1))); } catch { return; }
+  if (!target) return;
+  event.preventDefault();
+  if (target instanceof HTMLDetailsElement) target.open = true;
+  if (location.hash !== destination.hash) history.pushState(history.state, '', destination.href);
+  scrollToDestination(destination.href, false);
+  const focusTarget = target instanceof HTMLDetailsElement ? target.querySelector<HTMLElement>('summary') : target;
+  if (focusTarget) { focusTarget.tabIndex = -1; focusTarget.focus({ preventScroll: true }); }
+}, { signal: anchorController.signal });
 window.addEventListener('hashchange', openLinkedOffer);
 reduced.addEventListener('change', () => {
   if (reduced.matches) { motion?.progress(1); entrance?.revert(); }
 });
 window.addEventListener('pageshow', (event) => { if (event.persisted) resetCurtain(); });
-if (import.meta.hot) import.meta.hot.dispose(() => { stopPage(); resetCurtain(); barba.destroy(); });
+if (import.meta.hot) import.meta.hot.dispose(() => { anchorController.abort(); stopPage(); resetCurtain(); barba.destroy(); });
