@@ -6,7 +6,7 @@ import { instagramUrl, navigation } from '../../data/site';
 ---
 <header class="group/header sticky top-[var(--header-offset,0px)] z-50 flow-root bg-paper data-[stuck]:bg-transparent" id="poczatek" data-site-header>
   <div class="pointer-events-none absolute inset-x-0 top-[calc(-1*var(--header-offset,0px))] -z-10 hidden h-14 border-b border-ink/60 bg-paper group-data-[stuck]/header:block xl:h-16" aria-hidden="true"></div>
-  <div class="bg-taupe text-paper" data-header-topbar>
+  <div class="relative z-40 bg-taupe text-paper" data-header-topbar>
     <div class="mx-auto flex min-h-8 w-[90%] max-w-[90rem] items-center justify-between gap-4 py-1 text-[10px] font-medium leading-relaxed md:min-h-10 md:w-[88%] md:text-xs xl:min-h-10 xl:text-[clamp(0.75rem,0.8vw,0.9rem)]">
       <p>Dobrze, że jesteś. Zróbmy więcej miejsca w Twoim życiu.</p>
       <a class="flex min-h-9 shrink-0 items-center gap-3 border-l border-paper/20 pl-4 text-[10px] font-semibold tracking-wide hover:text-white md:pl-6 md:text-xs" href={instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Instagram Kasi Zaremby (nowa karta)">
@@ -15,16 +15,15 @@ import { instagramUrl, navigation } from '../../data/site';
       </a>
     </div>
   </div>
-  <div class="relative mx-auto mb-6 flex min-h-16 w-[90%] max-w-[90rem] items-center justify-between border-b border-ink/60 md:w-[88%] xl:mb-7 xl:min-h-16">
+  <div class="relative after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:z-40 after:h-px after:bg-ink/60 mx-auto mb-6 flex min-h-16 w-[90%] max-w-[90rem] items-center justify-between border-b border-ink/60 md:w-[88%] xl:mb-7 xl:min-h-16">
     <nav class="hidden items-center gap-8 xl:flex" aria-label="Oferta i współpraca">
       {navigation.filter((link) => ['/oferta/', '/jak-pracuje/'].includes(link.href)).map((link) => <a class="flex min-h-12 items-center py-4 text-sm font-bold tracking-tight transition-colors hover:text-olive" href={withBase(link.href)} aria-current={withoutBase(Astro.url.pathname).replace(/\/$/, '') === link.href.replace(/\/$/, '') ? 'page' : undefined}>{link.label.toLocaleUpperCase('pl')}</a>)}
     </nav>
-    <a class="absolute top-2 left-1/2 z-20 -translate-x-1/2 rounded-full border-8 border-paper bg-paper md:top-2 xl:top-2" href={withBase('/')} aria-label="simplify - strona główna"><BrandMark /></a>
-    <button class="group/menu ml-auto flex min-h-12 items-center gap-3 bg-transparent py-3 pl-3 text-xs font-bold tracking-wide xl:hidden" data-menu-toggle aria-expanded="false" aria-controls="main-navigation">
-      <span>MENU</span><span class="relative block h-4 w-5" aria-hidden="true"><span class="absolute top-1 left-0 h-px w-5 bg-current transition-transform group-aria-expanded/menu:translate-y-1 group-aria-expanded/menu:rotate-45"></span><span class="absolute bottom-1 left-0 h-px w-5 bg-current transition-transform group-aria-expanded/menu:-translate-y-1 group-aria-expanded/menu:-rotate-45"></span></span>
+    <a class="absolute top-2 left-1/2 z-40 -translate-x-1/2 rounded-full border-8 border-paper bg-paper md:top-2 xl:top-2" href={withBase('/')} aria-label="simplify - strona główna"><BrandMark /></a>
+    <button class="group/menu relative z-40 ml-auto flex min-h-12 items-center gap-3 bg-transparent py-3 pl-3 text-xs font-bold tracking-wide xl:hidden" data-menu-toggle aria-expanded="false" aria-controls="main-navigation">
+      <span data-menu-label>MENU</span><span class="relative block h-4 w-5" aria-hidden="true"><span class="absolute top-1 left-0 h-px w-5 bg-current transition-transform group-aria-expanded/menu:translate-y-1 group-aria-expanded/menu:rotate-45"></span><span class="absolute bottom-1 left-0 h-px w-5 bg-current transition-transform group-aria-expanded/menu:-translate-y-1 group-aria-expanded/menu:-rotate-45"></span></span>
     </button>
-    <nav id="main-navigation" class="fixed inset-0 z-30 hidden h-dvh flex-col justify-center overflow-y-auto overscroll-contain bg-paper px-[7%] pt-24 pb-10 group-data-[menu-open]/header:flex xl:static xl:ml-auto xl:flex xl:h-auto xl:w-auto xl:overflow-visible xl:flex-row xl:items-center xl:justify-end xl:gap-8 xl:border-0 xl:bg-transparent xl:p-0 xl:shadow-none [&_a]:border-b [&_a]:border-line/60 [&_a]:py-5 [&_a]:text-2xl md:[&_a]:text-3xl xl:[&_a]:py-4 [&_a]:font-bold [&_a]:tracking-tight [&_a]:transition-colors [&_a:hover]:text-olive xl:[&_a]:whitespace-nowrap xl:[&_a]:border-0 xl:[&_a]:text-sm" aria-label="Nawigacja główna">
-      <button type="button" class="absolute top-5 right-[7%] flex min-h-12 items-center gap-3 text-xs font-bold tracking-wide xl:hidden" data-menu-close aria-label="Zamknij menu">ZAMKNIJ <span class="text-3xl font-normal" aria-hidden="true">×</span></button>
+    <nav id="main-navigation" class="fixed inset-0 z-10 hidden h-dvh flex-col justify-center overflow-y-auto overscroll-contain bg-paper px-[7%] pt-[max(10rem,var(--menu-content-top,10rem))] pb-10 group-data-[menu-open]/header:flex xl:static xl:ml-auto xl:flex xl:h-auto xl:w-auto xl:overflow-visible xl:flex-row xl:items-center xl:justify-end xl:gap-8 xl:border-0 xl:bg-transparent xl:p-0 xl:shadow-none [&_a]:shrink-0 [&_a]:border-b [&_a]:border-line/60 [&_a]:py-5 [&_a]:text-2xl md:[&_a]:text-3xl xl:[&_a]:py-4 [&_a]:font-bold [&_a]:tracking-tight [&_a]:transition-colors [&_a:hover]:text-olive xl:[&_a]:whitespace-nowrap xl:[&_a]:border-0 xl:[&_a]:text-sm" aria-label="Nawigacja główna">
       {navigation.map((link) => <a class:list={{ 'xl:hidden': ['/oferta/', '/jak-pracuje/'].includes(link.href) }} href={withBase(link.href)} aria-current={withoutBase(Astro.url.pathname).replace(/\/$/, '') === link.href.replace(/\/$/, '') ? 'page' : undefined}>{link.label.toLocaleUpperCase('pl')}{link.href === '/kontakt/' && <span aria-hidden="true"> ↗</span>}</a>)}
     </nav>
   </div>
