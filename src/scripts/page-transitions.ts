@@ -4,12 +4,13 @@ import { initParallax } from './parallax';
 import { initHomeMotion } from './home-motion';
 import { initContactForm } from './contact-form';
 import { initNavigation } from './navigation';
+import { initReveals } from './reveals';
 
 const curtain = document.querySelector<HTMLElement>('[data-page-curtain]')!;
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 const scrollPositions = new Map<string, { x: number; y: number }>();
 let stopParallax: (() => void) | undefined;
-let entrance: gsap.Context | undefined;
+let stopReveals: (() => void) | undefined;
 let motion: gsap.core.Tween | undefined;
 let navigating = false;
 
@@ -34,7 +35,7 @@ function startPage() {
 
 function stopPage() {
   document.dispatchEvent(new Event('simplify:before-leave'));
-  entrance?.revert();
+  stopReveals?.();
   stopParallax?.();
   document.querySelectorAll('video').forEach((video) => video.pause());
 }
@@ -52,18 +53,6 @@ function animateCurtain(y: number, duration: number) {
     motion = gsap.to(curtain, {
       yPercent: y, duration, ease: 'power3.inOut',
       onComplete: resolve, onInterrupt: resolve,
-    });
-  });
-}
-
-function revealContent(delay = 0) {
-  if (reduced.matches || location.hash || window.scrollY > 50) return;
-  entrance = gsap.context(() => {
-    const elements = document.querySelectorAll('[data-page-enter]');
-    if (!elements.length) return;
-    gsap.fromTo(elements, { y: 32, opacity: 0 }, {
-      y: 0, opacity: 1, duration: 0.7, stagger: 0.08, delay,
-      ease: 'power2.out', clearProps: 'transform,opacity',
     });
   });
 }
@@ -101,7 +90,7 @@ barba.init({
       history.scrollRestoration = 'manual';
       resetCurtain();
       startPage();
-      revealContent();
+      stopReveals = initReveals(false);
     },
     async leave({ current }) {
       navigating = true;
@@ -132,7 +121,7 @@ barba.init({
       startPage();
       await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
       scrollToDestination(next.url.href, trigger === 'back' || trigger === 'forward' || trigger === 'popstate');
-      revealContent(0.2);
+      stopReveals = initReveals(true);
       if (!reduced.matches) await animateCurtain(-100, 0.65);
       resetCurtain();
       let target = next.container.querySelector<HTMLElement>('h1');
@@ -171,7 +160,7 @@ document.addEventListener('click', (event) => {
 }, { signal: anchorController.signal });
 window.addEventListener('hashchange', openLinkedOffer);
 reduced.addEventListener('change', () => {
-  if (reduced.matches) { motion?.progress(1); entrance?.revert(); }
+  if (reduced.matches) motion?.progress(1);
 });
 window.addEventListener('pageshow', (event) => { if (event.persisted) resetCurtain(); });
 if (import.meta.hot) import.meta.hot.dispose(() => { anchorController.abort(); stopPage(); resetCurtain(); barba.destroy(); });

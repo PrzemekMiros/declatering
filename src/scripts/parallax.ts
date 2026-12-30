@@ -7,7 +7,6 @@ export function initParallax() {
   const main = document.querySelector('main');
   if (!main) return () => {};
   const media = gsap.matchMedia();
-  const controller = new AbortController();
   let disposed = false;
   let refreshFrame = 0;
   const refresh = () => {
@@ -59,7 +58,6 @@ export function initParallax() {
       const paused = (event as CustomEvent<boolean>).detail;
       animations.forEach((animation) => {
         if (paused) {
-          animation.scrollTrigger?.getTween()?.pause();
           animation.scrollTrigger?.disable(false);
         } else animation.scrollTrigger?.enable(false);
       });
@@ -72,14 +70,13 @@ export function initParallax() {
     };
   });
 
+  // Media frames reserve their size. Refresh only when the layout changes.
   const resize = new ResizeObserver(refresh);
   resize.observe(main);
-  main.querySelectorAll('img').forEach((image) => image.addEventListener('load', refresh, { signal: controller.signal }));
   document.fonts.ready.then(() => { if (!disposed) refresh(); });
   return () => {
     disposed = true;
     cancelAnimationFrame(refreshFrame);
-    controller.abort();
     resize.disconnect();
     media.revert();
   };

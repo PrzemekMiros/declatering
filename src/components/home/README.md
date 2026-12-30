@@ -58,6 +58,10 @@ The home marquee is implemented in `src/scripts/home-motion.ts`.
 Shared photo/video parallax lives in `src/scripts/parallax.ts`, initialized on
 every Barba enter and cleaned up before swaps by `page-transitions.ts`.
 The home pause button broadcasts `simplify:motion-pause` to the shared effects.
+On each page, `src/scripts/reveals.ts` uses one IntersectionObserver to animate
+visible content once. Use `data-reveal` to group related elements into one entrance.
+The observer releases each target on entry. GSAP only changes opacity and transforms,
+and the content stays visible when scripts are unavailable or motion is reduced.
 The hero headline loops left at 48 px/s (32 px/s on mobile). Its visual copies
 are hidden from assistive technology; the H1 exposes one complete sentence.
 Images inside `data-parallax-frame` use `data-parallax-image` for subtle scroll

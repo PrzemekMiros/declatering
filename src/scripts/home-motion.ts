@@ -1,7 +1,4 @@
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
 
 export function initHomeMotion() {
   const main = document.querySelector<HTMLElement>('main');
@@ -75,13 +72,11 @@ export function initHomeMotion() {
       intersection.observe(heading);
 
       const resize = new ResizeObserver(() => {
-        // Accordion changes update trigger positions without restarting the text.
         const width = heading.clientWidth;
         if (width !== previousWidth) {
           previousWidth = width;
           if (!resizeFrame) resizeFrame = requestAnimationFrame(rebuildMarquee);
         }
-        ScrollTrigger.refresh();
       });
       resize.observe(main);
       rebuildMarquee();

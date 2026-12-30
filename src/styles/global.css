@@ -1,10 +1,12 @@
 ﻿@import "tailwindcss";
 @import "@fontsource-variable/manrope";
+@import "@fontsource-variable/cormorant-garamond";
 @import "@fontsource/allura/400.css";
 @import "@fontsource/allison/400.css";
 
 @theme {
   --font-sans: 'Manrope Variable', Arial, Helvetica, sans-serif;
+  --font-display: 'Cormorant Garamond Variable', Georgia, serif;
   --font-serif: Georgia, 'Times New Roman', serif;
   --font-handwriting: 'Allura', cursive;
   --font-signature: 'Allison', cursive;
@@ -22,4 +24,15 @@
   --color-gallery-ink: #202131;
   --color-gallery-green: #12472e;
   --color-gallery-frame: #f0efea;
+}
+
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-weight: 550;
+  letter-spacing: -0.02em;
+}
+
+#hero-title {
+  font-weight: 600;
 }

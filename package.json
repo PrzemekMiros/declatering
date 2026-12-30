@@ -14,6 +14,7 @@
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
     "@barba/core": "^2.10.3",
+    "@fontsource-variable/cormorant-garamond": "^6.0.2",
     "@fontsource-variable/manrope": "^6.0.0",
     "@fontsource/allison": "^6.0.1",
     "@fontsource/allura": "^6.0.1",
